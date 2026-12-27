@@ -1,56 +1,55 @@
 # Weapon Reach
 
-CJ takes his guns from his back or hip with his hand and puts them back.
+When you change weapons, CJ takes the new gun from his back or hip with his hand and puts the old one back. In the original game, guns appear in his hand out of nowhere. This works while he stands, walks and runs.
 
-An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
+This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
 ## What you need
 
-- GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
+- GTA San Andreas **1.0 US** (`gta_sa.exe`). If you have the Steam or the Rockstar version, downgrade it to 1.0 US first.
 - [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
 - [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) 0.9.1, the build of 20 March 2018.
-- Optional: [Weapon Change Anim Fixed](https://libertycity.net/files/gta-san-andreas/228692-weapon-change-anim-fixed.html) 1.3. Its animation is hidden while CJ reaches.
+- Optional: [Weapon Change Anim Fixed](https://libertycity.net/files/gta-san-andreas/228692-weapon-change-anim-fixed.html) 1.3.
+- Optional: [Strap Models](https://github.com/Jorl17/gtasa-strap-models), which adds a second holster or sling when CJ has two guns of one kind.
+- [llvm-mingw](https://github.com/mstorsjo/llvm-mingw), to build the add-on. There is no finished file to download yet.
 
 ## Install
 
 1. Install everything under "What you need".
-2. Build the add-on, see "Build". There are no ready builds here yet.
-3. Close the game and put the `.asi` file and the `.ini` file into a new folder in `modloader`, for example `modloader/Weapon Reach/`.
-4. Start the game. The `.log` file next to the add-on says whether it works. To remove the add-on, delete the files again.
+2. Download this repository and build the add-on, see [Build and tests](#build-and-tests). You get the file `AppRecipes.WeaponReach.asi`.
+3. Close the game. Make a new folder in `modloader`, for example `modloader/Weapon Reach`, and copy `AppRecipes.WeaponReach.asi` and `AppRecipes.WeaponReach.ini` into it.
+4. Start the game and load a save. Then open `AppRecipes.WeaponReach.log`, which is in the same folder. A line that starts with `1.2.0 on` means that the add-on works.
 
-Weapon Reach and Strap Models work together: with both, CJ also has a second holster or sling for two guns of one kind.
+To remove the add-on, delete that folder.
 
-I install my own setup with [App Recipes](https://github.com/Jorl17/app-recipes), my personal tool that puts a whole modded game together from a recipe. You do not need it for this add-on.
+I normally install my whole game with [App Recipes](https://github.com/Jorl17/app-recipes), my personal installer. You do not need it here.
+
+## Settings
+
+The settings are in `AppRecipes.WeaponReach.ini`:
+
+- `Enabled`: 0 turns the add-on off.
+- `Speed`: 1 is normal, 2 is twice as fast and 0.5 is half as fast.
+
+With [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu) you can change both while you play.
 
 ## How it works
 
-AppRecipes.WeaponReach.asi 1.2.0: CJ takes his guns from his body and puts them back, in GTA San Andreas 1.0 US.
+**Only the picture changes.** The game changes the weapon at once, and we change only what you see. The old gun stays in his hand until the hand has reached its place on the body, and the new gun stays on the body until the hand is there. We move the arm after the animations. When you aim or shoot, the new gun is in his hand immediately.
 
-Weapons on Straps draws the guns CJ carries. When the player selects another weapon, the game changes it at once, and we
-only change what is visible: the old gun stays in his hand until the hand is at its place on his body, and the new gun
-stays on his body until the hand is there. We move the right arm after the animations, so this works while he stands, walks
-or runs. When the player aims or shoots, the new gun is in his hand at once.
+**Weapon Change Anim** plays an animation with both hands for every change. We hide it while CJ takes a gun from his body or puts one back. For other weapons it plays as usual.
 
-Weapon Change Anim plays an animation of both hands for every change. We hide it while CJ takes a gun from his body or puts
-one back, and it is unchanged for the other weapons.
+**Long guns.** Weapons on Straps shows at most two long guns, one over each shoulder, and chooses them again each time you select another weapon. We change the selected weapon that it reads only when CJ has put the old gun away, and choose the free shoulder for that gun, so the other one stays where it is. Until CJ takes the new gun, we draw it in its old place. The straps follow the skin of the arm, so Weapons on Straps reads the arm of the animation and not the one that we move.
 
-Weapons on Straps shows at most two long guns, one over each shoulder, and chooses them and their shoulders again when the
-selected slot changes. We therefore change the slot it reads once per move, when CJ has put the old gun away, and choose the
-free shoulder for that gun, so the other one stays where it is. From then until CJ takes the new gun, we draw the new gun
-where it hung. The straps follow the skin, so we let Weapons on Straps read the arm of the animation, not the one we move.
+**Two guns.** With the highest skill, CJ uses two pistols, sawn-off shotguns, micro SMGs or Tec-9s at once, but Weapons on Straps shows only one on his body. We draw the second one on the other side and move the left arm together with the right one. Pistols are at both hips, and the others cross on his back.
 
-With the highest skill, CJ holds two pistols, sawn-off shotguns, micro SMGs or Tec-9s. The game draws the second one in his left
-hand, and Weapons on Straps shows only one on his body. We draw the second one on the other side of his body, and move the
-left arm together with the right one. The pistols are at both hips, and the others cross on his back.
+The movement of the arms is in `reach.h`. We make the changes in Weapons on Straps only in memory, and only in the build that is listed above. A plugin that changes our settings while the game runs can call the exported function `AppRecipes_ReadSettings` afterwards.
 
-The settings are in AppRecipes.WeaponReach.ini. Call AppRecipes_ReadSettings after changing them while the game runs.
-AppRecipes.WeaponReach.log contains the place of each gun and the first changes.
+### Addresses in gta_sa.exe 1.0 US
 
-## Addresses
+We read, call or change these addresses:
 
-What we read, call or change in `gta_sa.exe` 1.0 US, with the names from the source:
-
-| Address | Name | |
+| Address | Name in the source | What it is |
 |---|---|---|
 | `0x4D6870` | `GET_ANIMATION` | uint8_t *__cdecl RpAnimBlendClumpGetAssociation(void *clump, const char *name) |
 | `0x53E981` | `GAME_PROCESS_CALL` | in Idle: call CGame::Process |
@@ -58,23 +57,44 @@ What we read, call or change in `gta_sa.exe` 1.0 US, with the names from the sou
 | `0x5E3B60` | `WEAPON_SKILL` | uint8_t __thiscall CPed::GetWeaponSkill(int type) |
 | `0x5E5ED0` | `ADD_WEAPON_MODEL` | void __thiscall CPed::AddWeaponModel(int model) |
 | `0x600F70` | `TASK_USE_GUN` | void *__thiscall CPedIntelligence::GetTaskUseGun() |
-| `0x7330A9` | `SECOND_GUN_CALL` |  |
+| `0x7330A9` | `SECOND_GUN_CALL` | in RenderWeaponPedsForPC: call CWeaponInfo::GetWeaponInfo, to find out whether to draw a second gun |
 | `0x734A40` | `ANIM_HIERARCHY` | void *__cdecl GetAnimHierarchyFromSkinClump(void *clump) |
 | `0x743C60` | `WEAPON_INFO` | uint8_t *__cdecl CWeaponInfo::GetWeaponInfo(int type, int skill) |
 | `0x7C5120` | `BONE_MATRICES` | Mat *__cdecl RpHAnimHierarchyGetMatrixArray(void *hierarchy) |
 | `0x7C51A0` | `BONE_INDEX` | int __cdecl RpHAnimIDGetIndex(void *hierarchy, int bone) |
 | `0x86D1B0` | `PLAYER_RENDER` | CPlayerPed::Render in the virtual table |
 
-## Settings
+### Offsets in G6BackGun.asi (Weapons on Straps 0.9.1)
 
-`AppRecipes.WeaponReach.ini` has the settings, each with an explanation.
+The offsets count from the start of the loaded file:
 
-## Build
+| Address | Name in the source | What it is |
+|---|---|---|
+| `0x6A10` | `STRAPS_DRAW_LIST` | draws the guns on the body |
+| `0xA5E0` | `STRAPS_KIND` | returns the kind of a weapon: long, pistol and so on |
+| `0xABE30` | `STRAPS_SIDES` | which shoulder each weapon uses |
+| `0xABE3C` | `STRAPS_LAST_HELD` | when each weapon was selected last |
+| `0xC06D8` | `STRAPS_SIZE_OF_LIST` | the number of models on the body |
+| `0xC06E0` | `STRAPS_LIST` | the list of these models |
+| `0x1CA1FC` | `STRAPS_PED_RENDER` | the function that Weapons on Straps calls before it draws |
 
-`sh build.sh`, with the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) (i686) in `PATH`.
+## Build and tests
 
-Tests: `test_real_straps.c`, `test_weapon_reach.c`. The comment at the top of each one says how to run it.
+Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+
+    sh build.sh
+
+`build.sh` builds the add-on, the tests and `viewer_core.dll`, the part of the viewer that is written in C.
+
+- `test_weapon_reach.exe` uses an imitation of the game and needs no other files.
+- `test_real_straps.exe <G6BackGun.asi>` checks everything that we use in your own copy of Weapons on Straps.
+
+`viewer.py` draws the movement of the arm as pictures, with the same code as the add-on. It needs 64-bit Python 3 with NumPy and Pillow, and the game with guns from a mod in `modloader`:
+
+    python viewer.py <game folder> <output.png> ak47 --anim run_armed --view back
+
+`depth_all.sh <game folder>` prints for many changes how deep the gun is inside the body.
 
 ## Licence
 
-GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods to their authors. This project has no connection to them.
+GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods belong to their authors. This project has no connection to them.
