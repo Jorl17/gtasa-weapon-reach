@@ -39,11 +39,11 @@ With [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu) you can chan
 
 **Weapon Change Anim** plays an animation with both hands for every change. We hide it while CJ takes a gun from his body or puts one back. For other weapons it plays as usual.
 
-**Long guns.** Weapons on Straps shows at most two long guns, one over each shoulder, and chooses them again each time you select another weapon. We change the selected weapon that it reads only when CJ has put the old gun away, and choose the free shoulder for that gun, so the other one stays where it is. Until CJ takes the new gun, we draw it in its old place. The straps follow the skin of the arm, so Weapons on Straps reads the arm of the animation and not the one that we move.
+**Long guns.** [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) shows at most two long guns, one over each shoulder, and chooses them again each time you select another weapon. We change the selected weapon that it reads only when CJ has put the old gun away, and choose the free shoulder for that gun, so the other one stays where it is. Until CJ takes the new gun, we draw it in its old place. The straps follow the skin of the arm, so [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) reads the arm of the animation and not the one that we move.
 
-**Two guns.** With the highest skill, CJ uses two pistols, sawn-off shotguns, micro SMGs or Tec-9s at once, but Weapons on Straps shows only one on his body. We draw the second one on the other side and move the left arm together with the right one. Pistols are at both hips, and the others cross on his back.
+**Two guns.** With the highest skill, CJ uses two pistols, sawn-off shotguns, micro SMGs or Tec-9s at once, but [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) shows only one on his body. We draw the second one on the other side and move the left arm together with the right one. Pistols are at both hips, and the others cross on his back.
 
-The movement of the arms is in `reach.h`. We make the changes in Weapons on Straps only in memory, and only in the build that is listed above. A plugin that changes our settings while the game runs can call the exported function `AppRecipes_ReadSettings` afterwards.
+The movement of the arms is in `reach.h`. We make the changes in [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) only in memory, and only in the build that is listed above. A plugin that changes our settings while the game runs, such as [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu), can call the exported function `AppRecipes_ReadSettings` afterwards.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -76,20 +76,20 @@ The offsets count from the start of the loaded file:
 | `0xABE3C` | `STRAPS_LAST_HELD` | when each weapon was selected last |
 | `0xC06D8` | `STRAPS_SIZE_OF_LIST` | the number of models on the body |
 | `0xC06E0` | `STRAPS_LIST` | the list of these models |
-| `0x1CA1FC` | `STRAPS_PED_RENDER` | the function that Weapons on Straps calls before it draws |
+| `0x1CA1FC` | `STRAPS_PED_RENDER` | the function that [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) calls before it draws |
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
 `build.sh` builds the add-on, the tests and `viewer_core.dll`, the part of the viewer that is written in C.
 
 - `test_weapon_reach.exe` uses an imitation of the game and needs no other files.
-- `test_real_straps.exe <G6BackGun.asi>` checks everything that we use in your own copy of Weapons on Straps.
+- `test_real_straps.exe <G6BackGun.asi>` checks everything that we use in your own copy of [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html).
 
-`viewer.py` draws the movement of the arm as pictures, with the same code as the add-on. It needs 64-bit Python 3 with NumPy and Pillow, and the game with guns from a mod in `modloader`:
+`viewer.py` draws the movement of the arm as pictures, with the same code as the add-on. It needs 64-bit [Python 3](https://www.python.org) with [NumPy](https://github.com/numpy/numpy) and [Pillow](https://github.com/python-pillow/Pillow), and the game with guns from a mod in `modloader`:
 
     python viewer.py <game folder> <output.png> ak47 --anim run_armed --view back
 
