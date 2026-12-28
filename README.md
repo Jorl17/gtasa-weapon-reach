@@ -35,11 +35,11 @@ With [Settings Menu](https://github.com/Jorl17/gtasa-settings-menu) you can chan
 
 ## How it works
 
-**Only the picture changes.** The game changes the weapon at once, and we change only what you see. The old gun stays in his hand until the hand has reached its place on the body, and the new gun stays on the body until the hand is there. We move the arm after the animations. When you aim or shoot, the new gun is in his hand immediately.
+**Only the picture changes.** The weapon changes at once, as in the original game, and we change only what you see. The old gun stays in his hand until the hand is at the right place on the body, and the new gun stays on the body until the hand is there. We move the arm after the animations. When you aim or shoot, the new gun is in his hand immediately.
 
 **Weapon Change Anim** plays an animation with both hands for every change. We hide it while CJ takes a gun from his body or puts one back. For other weapons it plays as usual.
 
-**Long guns.** [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) shows at most two long guns, one over each shoulder, and chooses them again each time you select another weapon. We change the selected weapon that it reads only when CJ has put the old gun away, and choose the free shoulder for that gun, so the other one stays where it is. Until CJ takes the new gun, we draw it in its old place. The straps follow the skin of the arm, so [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) reads the arm of the animation and not the one that we move.
+**Long guns.** [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) shows at most two long guns, one over each shoulder, and chooses them again each time you select another weapon. We change the selected weapon that it reads only when CJ has put the old gun away, and choose the free shoulder for that gun, so the other one stays where it is. Until CJ takes the new gun, we draw it in the old place. The straps follow the skin of the arm, so [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) reads the arm of the animation and not the one that we move.
 
 **Two guns.** With the highest skill, CJ uses two pistols, sawn-off shotguns, micro SMGs or Tec-9s at once, but [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) shows only one on his body. We draw the second one on the other side and move the left arm together with the right one. Pistols are at both hips, and the others cross on his back.
 
